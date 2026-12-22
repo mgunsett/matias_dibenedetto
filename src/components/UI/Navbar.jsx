@@ -3,12 +3,16 @@ import { Box, Flex, Grid, Image, Link, Text } from '@chakra-ui/react'
 import { FaInstagram } from 'react-icons/fa'
 import { playerData } from '../../data/playerData'
 import useMatches from '../../hooks/useMatches'
-import { teamCode, shieldOf } from '../../utils/matches'
+import { isTbd, teamCode, shieldOf } from '../../utils/matches'
 import { EASE, caps, fine, focus, scrollToSection } from '../../utils/ui'
 
 // Navbar "Cajón con partido": barra con el dorsal, el apellido y "Contacto", y un
 // botón que abre un cajón desde la derecha con las secciones numeradas (marca la
 // activa), el próximo partido y las redes. Transparente arriba, con fondo al bajar.
+
+// Medida que sigue al alto visible, para que el cajón entre completo con cualquier
+// pantalla o zoom. `--vh` se define en el cajón (svh si el navegador lo soporta).
+const fit = (min, k, max) => `clamp(${min}px, calc(var(--vh) * ${k}), ${max}px)`
 
 const LINKS = [
   { label: 'Inicio', href: '#hero' },
@@ -23,21 +27,21 @@ const LINKS = [
 function Team({ team }) {
   const shield = shieldOf(team)
   return (
-    <Flex direction="column" align="center" gap="6px" {...caps} fontSize="12px" letterSpacing=".14em">
+    <Flex direction="column" align="center" gap={fit(3, 0.7, 6)} {...caps} fontSize="12px" letterSpacing=".14em">
       {shield ? (
-        <Image src={shield} alt={`Escudo de ${team.name}`} boxSize="42px" objectFit="contain" />
+        <Image src={shield} alt={`Escudo de ${team.name}`} boxSize={fit(30, 5, 42)} objectFit="contain" />
       ) : (
-        <Grid aria-hidden="true" placeItems="center" boxSize="42px" borderRadius="full" border="1.5px dashed" borderColor="whiteAlpha.600" fontSize="20px" letterSpacing={0}>
-          {team?.name && team.name !== 'Rival' ? team.name.charAt(0) : '?'}
+        <Grid aria-hidden="true" placeItems="center" boxSize={fit(30, 5, 42)} borderRadius="full" border="1.5px dashed" borderColor="whiteAlpha.600" fontSize="20px" letterSpacing={0}>
+          {isTbd(team) ? '?' : team.name.charAt(0)}
         </Grid>
       )}
-      {team?.name === 'Rival' ? 'Rival' : teamCode(team?.name)}
+      {teamCode(team?.name)}
     </Flex>
   )
 }
 
 const Kicker = ({ children }) => (
-  <Text {...caps} fontSize="11px" letterSpacing=".26em" opacity={0.75} mb="12px">{children}</Text>
+  <Text {...caps} fontSize="11px" letterSpacing=".26em" opacity={0.75} mb={fit(6, 1.4, 12)}>{children}</Text>
 )
 
 export default function Navbar() {
@@ -176,28 +180,35 @@ export default function Navbar() {
         as="aside" id="menu-cajon" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Menú" data-lenis-prevent
         position="fixed" top={0} right={0} bottom={0} zIndex={1002} w="min(480px, 100%)" bg="brand.wineDeep" color="white"
         direction="column" overflowY="auto" overflowX="hidden"
-        px={{ base: '22px', md: '40px' }} pt={{ base: '84px', md: '96px' }} pb={{ base: '22px', md: '32px' }}
+        px={{ base: '22px', md: '40px' }} pt={fit(68, 11.4, 96)} pb={fit(12, 2.4, 32)}
         transform={open ? 'none' : 'translateX(102%)'} visibility={open ? 'visible' : 'hidden'}
         transition={`transform .7s ${EASE}, visibility 0s ${open ? '0s' : '.7s'}`}
-        sx={{ '@media (prefers-reduced-motion: reduce)': { transition: 'none', '& *': { transition: 'none !important' } } }}
+        sx={{
+          '--vh': '1vh', '@supports (height: 1svh)': { '--vh': '1svh' },
+          '@media (prefers-reduced-motion: reduce)': { transition: 'none', '& *': { transition: 'none !important' } },
+        }}
       >
         <Text
           as="span" aria-hidden="true" position="absolute" right="10px" top="40px" fontFamily="heading"
-          fontSize={{ base: '260px', md: '420px' }} lineHeight={0.8} opacity={0.07} pointerEvents="none"
+          fontSize={{ base: fit(200, 40, 260), md: fit(200, 54, 420) }} lineHeight={0.8} opacity={0.07} pointerEvents="none"
         >
           {playerData.number}
         </Text>
 
         <Kicker>Secciones</Kicker>
-        <Box as="nav" aria-label="Principal">
+        <Box
+          as="nav" aria-label="Principal" flexShrink={0}
+          // Celular en horizontal: los links van en dos columnas
+          sx={{ '@media (max-height: 480px)': { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: '24px' } }}
+        >
           {LINKS.map((l, i) => {
             const on = active === l.href
             const delay = open ? `${0.1 + i * 0.045}s` : '0s'
             return (
               <Flex
                 key={l.href} as="a" href={l.href} onClick={(e) => handleLink(e, l.href)} aria-current={on ? 'location' : undefined}
-                align="center" py={{ base: '10px', md: '11px' }} borderBottom="1px solid" borderColor="whiteAlpha.300"
-                fontFamily="heading" fontSize={{ base: '34px', md: '42px' }} lineHeight={1} letterSpacing=".03em" textTransform="uppercase"
+                align="center" py={fit(5, 1.1, 11)} borderBottom="1px solid" borderColor="whiteAlpha.300"
+                fontFamily="heading" fontSize={{ base: fit(24, 4.8, 34), md: fit(24, 4.8, 42) }} lineHeight={1} letterSpacing=".03em" textTransform="uppercase"
                 color={on ? 'brand.amber' : 'white'}
                 opacity={open ? 1 : 0} transform={open ? 'none' : 'translateX(40px)'}
                 transition={`transform .7s ${EASE} ${delay}, opacity .5s ${EASE} ${delay}`}
@@ -214,12 +225,12 @@ export default function Navbar() {
           })}
         </Box>
 
-        <Box mt="auto" pt="26px" position="relative">
+        <Box mt="auto" pt={fit(10, 2.4, 26)} flexShrink={0} position="relative">
           {next && (
             <>
               <Kicker>Próximo partido{next.competition ? ` · ${next.competition}` : ''}</Kicker>
               <Grid
-                templateColumns="1fr auto 1fr" alignItems="center" gap="10px" p="16px" borderRadius="16px"
+                templateColumns="1fr auto 1fr" alignItems="center" gap="10px" p={fit(8, 1.8, 16)} borderRadius="16px"
                 bg="whiteAlpha.100" border="1px solid" borderColor="whiteAlpha.200"
                 opacity={open ? 1 : 0} transform={open ? 'none' : 'translateY(20px)'}
                 transition={`transform .7s ${EASE} .3s, opacity .5s ${EASE} .3s`}
@@ -227,18 +238,18 @@ export default function Navbar() {
                 <Team team={next.home} />
                 <Box {...caps} fontWeight={500} textAlign="center" fontSize="12px" letterSpacing=".12em">
                   {next.date}
-                  <Text as="b" display="block" fontFamily="heading" fontWeight={400} fontSize="30px" lineHeight={1} my="4px" color="brand.amber">VS</Text>
+                  <Text as="b" display="block" fontFamily="heading" fontWeight={400} fontSize={fit(22, 3.6, 30)} lineHeight={1} my={fit(2, 0.5, 4)} color="brand.amber">VS</Text>
                   {next.stadium}
                 </Box>
                 <Team team={next.away} />
               </Grid>
             </>
           )}
-          <Flex gap="10px" mt="14px" opacity={open ? 1 : 0} transition="opacity .5s .4s">
+          <Flex gap="10px" mt={fit(8, 1.6, 14)} opacity={open ? 1 : 0} transition="opacity .5s .4s">
             {socials.map((s) => (
               <Link
                 key={s.label} href={s.url} isExternal flex={1} minW={0} display="flex" alignItems="center" justifyContent="center" gap="8px"
-                p="13px 8px" borderRadius="12px" bg="brand.amber" color="brand.onAmber" {...caps} fontSize="12px" letterSpacing=".12em"
+                px="8px" py={fit(9, 1.5, 13)} borderRadius="12px" bg="brand.amber" color="brand.onAmber" {...caps} fontSize="12px" letterSpacing=".12em"
                 transition={`transform .14s ${EASE}`} _active={{ transform: 'scale(.97)' }} _hover={{ textDecoration: 'none' }} _focusVisible={focus}
               >
                 {s.image ? <Image src={s.image} alt="" boxSize="18px" objectFit="contain" /> : <FaInstagram size={16} aria-hidden="true" />}
