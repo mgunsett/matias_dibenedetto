@@ -126,9 +126,9 @@ export function MarcadorStats() {
   return (
     <Box ref={rootRef}>
       <Grid data-board templateColumns={{ base: '1fr', md: '1.1fr 1fr' }} gap="2px" bg="brand.line" border="1px solid" borderColor="brand.line">
-        <Flex direction="column" justify="space-between" gap="10px" bg="brand.wine" color="white" p={{ base: '24px', md: '34px 38px' }} minH={{ md: '340px' }}>
+        <Flex direction="column" justify="space-between" gap="10px" bg="brand.wine" color="white" p={{ base: '24px', md: 'clamp(22px, 3.6vh, 38px) 38px' }} minH={{ md: '340px', lg: 'clamp(340px, 52vh, 580px)' }}>
           <Text {...caps} fontSize="13px" letterSpacing=".24em">{main.label}</Text>
-          <Text fontFamily="heading" lineHeight={0.82} letterSpacing="-.02em" fontSize={{ base: '44vw', md: 'clamp(150px, 22vw, 320px)' }} sx={tabular}>
+          <Text fontFamily="heading" lineHeight={0.82} letterSpacing="-.02em" fontSize={{ base: '44vw', md: 'clamp(150px, 22vw, 320px)', lg: 'clamp(170px, min(22vw, 34vh), 380px)' }} sx={tabular}>
             {main.value}
           </Text>
           <Text fontFamily="mono" fontSize="16px" fontWeight={500} lineHeight={1.35} maxW="30ch">
@@ -156,7 +156,7 @@ export function MarcadorStats() {
 
       {/* Ficha en una fila */}
       <Grid
-        as="dl" mt="34px" templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(6, auto)' }}
+        as="dl" mt={{ base: '34px', lg: 'clamp(18px, 3vh, 34px)' }} templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(6, auto)' }}
         borderTop="1px solid" borderBottom="1px solid" borderColor="brand.line"
       >
         {PROFILE.map(([k, v], i) => (
@@ -172,7 +172,7 @@ export function MarcadorStats() {
       </Grid>
 
       {/* Radar y barras */}
-      <Grid data-foot mt="38px" templateColumns={{ base: '1fr', lg: 'clamp(300px, 27vw, 390px) 1fr' }} gap={{ base: 7, lg: 12 }} alignItems="center">
+      <Grid data-foot mt={{ base: '38px', lg: 'clamp(48px, 9vh, 96px)' }} templateColumns={{ base: '1fr', lg: 'clamp(300px, 27vw, 390px) 1fr' }} gap={{ base: 7, lg: 12 }} alignItems="center">
         <Box w="100%" maxW={{ base: '340px', lg: 'none' }} mx="auto"><Radar attrs={attrs} /></Box>
         <Grid templateColumns={{ base: '1fr', md: 'repeat(2, 1fr)' }} gap={{ base: '16px', md: '22px 48px' }}>
           {attrs.map((a) => <AttrBar key={a.label} {...a} />)}

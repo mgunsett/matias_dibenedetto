@@ -7,7 +7,7 @@ import { playerData } from '../../data/playerData'
 import useOverlay from '../../hooks/useOverlay'
 import useReveal from '../../hooks/useReveal'
 import SectionTitle from '../UI/SectionTitle'
-import { EASE, caps, fine, focus } from '../../utils/ui'
+import { EASE, caps, fine, focus, frame, screen, title, titleGap } from '../../utils/ui'
 
 // Videos "Paneles": un panel abierto y el resto como tiras verticales. Al pasar el
 // mouse (o tocar en mobile) se abre cada uno, y "Ver reel" lo reproduce en un visor.
@@ -56,7 +56,7 @@ function Panel({ video, index, open, onOpen, onPlay }) {
         transition={open ? `opacity .4s ${EASE} .25s, transform .5s ${EASE} .25s` : 'opacity .15s'} sx={slow}
       >
         <Box>
-          <Text as="h3" {...caps} fontSize={{ base: '30px', md: 'clamp(30px, 3.4vw, 52px)' }} lineHeight={0.95} maxW="12em">{video.fullTitle}</Text>
+          <Text as="h3" {...title} fontSize={{ base: '23px', md: 'clamp(24px, 2.5vw, 40px)' }} lineHeight={1.05} maxW="12em">{video.fullTitle}</Text>
           <Flex align="center" gap="10px" mt="10px" fontFamily="mono" fontWeight={500} fontSize="15px" letterSpacing=".06em" color="#EADFCB">
             {club && <Image src={club.logo} alt="" boxSize="24px" objectFit="contain" />}
             {video.club} · {video.league}
@@ -118,10 +118,10 @@ export default function VideosSection() {
   if (!videos.length) return null
 
   return (
-    <Box as="section" id="videos" ref={ref} bg="brand.base" px={{ base: 5, lg: '60px' }} py={{ base: 16, lg: 24 }}>
-      <Box maxW="1400px" mx="auto">
-        <SectionTitle data-reveal eyebrow="Highlights" title="Videos" mb={{ base: 7, md: '44px' }} />
-        <Flex direction={{ base: 'column', md: 'row' }} gap="10px" h={{ md: 'clamp(440px, 70vh, 620px)' }}>
+    <Box as="section" id="videos" ref={ref} bg="brand.base" {...screen}>
+      <Box {...frame}>
+        <SectionTitle data-reveal eyebrow="Highlights" title="Videos" mb={titleGap} />
+        <Flex direction={{ base: 'column', md: 'row' }} gap="10px" h={{ md: '560px', lg: 'auto' }} flex={{ lg: '1 1 auto' }} minH={{ lg: '400px' }}>
           {videos.map((v, i) => (
             <Panel key={v.id} video={v} index={i} open={i === active} onOpen={() => setActive(i)} onPlay={() => setPlaying(v)} />
           ))}

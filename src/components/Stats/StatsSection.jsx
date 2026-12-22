@@ -17,6 +17,7 @@ import { ClubsCards } from './ClubsCards.jsx'
 import { MarcadorStats } from './MarcadorStats.jsx'
 import { ClubsGrid } from './ClubsGrid.jsx'
 import SectionTitle from '../UI/SectionTitle'
+import { screen, titleGap } from '../../utils/ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -536,16 +537,16 @@ export default function StatsSection() {
       id="estadisticas"
       ref={sectionRef}
       bg="brand.base"
-      pt={{ base: 16, lg: 20 }}
-      pb={{ base: 16, lg: 20 }}
+      pt={screen.pt}
+      pb={{ base: 16, lg: 0 }}
       px={{ base: 5, lg: '60px' }}
       borderTopLeftRadius={{ base: '14px', lg: '22px' }}
       borderTopRightRadius={{ base: '14px', lg: '22px' }}
       boxShadow="0 -24px 80px rgba(0,0,0,0.65)"
     >
-      <Box maxW="1400px" mx="auto">
+      <Box maxW="1680px" mx="auto">
         {/* Header */}
-        <Box ref={titleRef} mb={{ base: 7, md: '44px' }}>
+        <Box ref={titleRef} mb={titleGap}>
           <SectionTitle eyebrow={seasonTitle(season, 'Temporada 2025 / 2026')} title="Estadísticas" />
         </Box>
 

@@ -97,7 +97,8 @@ const dev = {
 const theme = extendTheme({
   colors: { brand, dev },
   fonts: {
-    heading:   `'Bebas Neue', sans-serif`,
+    title:     `'Dela Gothic One', sans-serif`, // h1, h2 y h3, igual que el hero
+    heading:   `'Bebas Neue', sans-serif`, // números y menú
     body:      `'Barlow', sans-serif`,
     mono:      `'Barlow Condensed', sans-serif`,
   },
