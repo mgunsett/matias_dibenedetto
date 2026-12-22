@@ -137,6 +137,9 @@ export default function Hero() {
           alignItems={{ base: 'flex-end', md: 'flex-start' }}
           mt={{ base: 20, md: 12 }}
           ml={{ base: '0%', md: '25%' }}
+          // En mobile la transparencia va en el grupo y no en cada foto: así la de la
+          // derecha tapa a la de la izquierda donde se cruzan, en vez de mezclarse
+          opacity={{ base: 0.21, md: 1 }}
           sx={{
             maskImage:
               'radial-gradient(120% 90% at 50% 30%, black 35%, transparent 78%)',
@@ -155,11 +158,13 @@ export default function Hero() {
             h={{ base: '800px', md: 'auto' }}
             objectFit={{ base: 'contain', md: 'contain' }}
             objectPosition={{ base: 'center top', md: 'center top' }}
-            opacity={{ base: 0.21, lg: 0.20 }}
+            opacity={{ base: 1, md: 0.21, lg: 0.20 }}
             filter="grayscale(100%) contrast(1.05)"
             sx={{ mixBlendMode: 'luminosity' }}
             mr={{ base: '-550px', md: '-500px' }}
-            mb={{ base: '-100px', md: 0 }}
+            // En mobile se ubica desde arriba, siempre por debajo del navbar (el contenedor empieza en 80px)
+            alignSelf={{ base: 'flex-start', md: 'auto' }}
+            mt={{ base: 'calc(max(18vh, 100vh - 680px) - 80px)', md: 0 }}
           />
           <Image
             className="hero-bg2"
@@ -172,7 +177,7 @@ export default function Hero() {
             h={{ base: 'auto', md: 'auto' }}
             objectFit={{ base: 'cover', md: 'contain' }}
             objectPosition={{ base: 'center', md: 'center top' }}
-            opacity={{ base: 0.21, lg: 0.20 }}
+            opacity={{ base: 1, md: 0.21, lg: 0.20 }}
             filter="grayscale(100%) contrast(1.05)"
             sx={{ mixBlendMode: 'luminosity' }}
             ml={{ base: '210px', md: 40 }}
