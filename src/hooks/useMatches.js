@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getDoc } from 'firebase/firestore'
-import { isFirebaseConfigured, playerMatchDoc } from '../lib/firebase'
+import { isFirebaseConfigured } from '../lib/firebaseConfig'
 import { defaultMatches, docToMatch } from '../data/matchData'
 
 export default function useMatches() {
@@ -12,6 +11,11 @@ export default function useMatches() {
 
     const fetchMatches = async () => {
       try {
+        // El SDK se descarga aparte para no frenar la primera carga
+        const [{ getDoc }, { playerMatchDoc }] = await Promise.all([
+          import('firebase/firestore'),
+          import('../lib/firebase'),
+        ])
         const [lastSnap, nextSnap] = await Promise.all([
           getDoc(playerMatchDoc('last')),
           getDoc(playerMatchDoc('next')),

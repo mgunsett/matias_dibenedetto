@@ -12,7 +12,8 @@ import {
 } from 'firebase/auth'
 import { getDoc, setDoc, deleteDoc } from 'firebase/firestore'
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
-import { auth, storage, isFirebaseConfigured, playerMatchDoc, PLAYER_SLUG } from '../lib/firebase'
+import { auth, storage, playerMatchDoc } from '../lib/firebase'
+import { isFirebaseConfigured, PLAYER_SLUG } from '../lib/firebaseConfig'
 
 const emptySlot = {
   home_team: '', away_team: '',

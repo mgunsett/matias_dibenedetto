@@ -47,13 +47,13 @@ function PlayerPanel() {
           </Text>
         </Flex>
         <Flex justifyContent='flex-start' alignItems='center' gap={{ base: '10px', md: '14px' }}>
-          <Image src={playerData.nationalityFlag} w={{ base: '15px', md: '25px' }} />
+          <Image src={playerData.nationalityFlag} alt="" w={{ base: '15px', md: '25px' }} />
           <Text className='text' mb={'-5px'} fontSize={{ base: 'xs', md: "md" }} color="brand.amber" letterSpacing="wider">
             {playerData.nationality}
           </Text>
         </Flex>
         <Flex justifyContent='flex-start' alignItems={'flex-end'} gap={{ base: '8px', md: '10px' }} spacing={1} mt={'3px'} ml={-1}>
-          <Image src={playerData.logoCurrentClub} ml={{ base: '2px', md: 'none' }} w={{ base: '20px', md: '30px' }} h={{ base: '20px', md: '30px' }} />
+          <Image src={playerData.logoCurrentClub} alt="" ml={{ base: '2px', md: 'none' }} w={{ base: '20px', md: '30px' }} h={{ base: '20px', md: '30px' }} />
           <Text className='text' fontSize={{ base: 'xs', md: "md" }} color="brand.amber" letterSpacing="wider">
             {playerData.currentClub}
           </Text>
@@ -201,7 +201,7 @@ export default function Hero() {
             <Image
               className="player-photo"
               src={playerData.image}
-              alt={`${playerData.displayName}, ${playerData.position.toLowerCase()} profesional de ${playerData.currentClub}`}
+              alt={`${playerData.shortName}, defensor central de ${playerData.currentClub}`}
               h={{ base: '100%', lg: '100%' }}
               w={{ base: '58vw', lg: '30vw' }}
               objectFit="contain"
@@ -246,7 +246,9 @@ export default function Hero() {
                 mb={{ base: '-45px',lg: '0px' }}
               >
                 {playerData.name}
-              </Text>            
+              </Text>
+              {/* Separa nombre y apellido para buscadores y lectores de pantalla */}
+              {' '}
 
             <Text
               ref={line2Ref}

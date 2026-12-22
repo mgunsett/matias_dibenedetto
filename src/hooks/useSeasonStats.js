@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { isFirebaseConfigured } from '../lib/firebase'
+import { isFirebaseConfigured } from '../lib/firebaseConfig'
 
 // Una sola lectura por visita aunque varios componentes usen el hook.
 let request = null

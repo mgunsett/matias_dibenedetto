@@ -2,7 +2,21 @@
   command = "npm run build"
   publish = "dist"
 
+# Solo el panel necesita la SPA. Cualquier otra ruta desconocida
+# muestra public/404.html con estado 404.
 [[redirects]]
-  from = "/*"
+  from = "/admin"
   to = "/index.html"
   status = 200
+
+# El panel queda fuera de los buscadores
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Archivos con hash en el nombre: se pueden guardar en caché un año
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

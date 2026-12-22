@@ -180,16 +180,16 @@ export const playerData = {
   ],
 
   gallery: [
-    { id: 2, src: image2, category: 'crema', alt: 'Di Benedetto saca un pase largo con la zurda' },
-    { id: 10, src: image10, category: 'granate', alt: 'Festejo en el vestuario de Universitario' },
-    { id: 3, src: image3, category: 'crema', alt: 'Salto para ganar de cabeza en el área' },
-    { id: 9, src: image9, category: 'granate', alt: 'De espaldas con el 5, dando indicaciones' },
-    { id: 5, src: image5, category: 'crema', alt: 'Carrera mano a mano con un delantero rival' },
-    { id: 4, src: image4, category: 'crema', alt: 'Cuerpo a cuerpo para proteger la pelota' },
-    { id: 8, src: image8, category: 'granate', alt: 'Atento a la jugada en un partido de Copa Libertadores' },
-    { id: 1, src: image1, category: 'crema', alt: 'Salida con pelota dominada' },
+    { id: 2, src: image2, category: 'crema', alt: 'Matías Di Benedetto saca un pase largo con la zurda en Universitario' },
+    { id: 10, src: image10, category: 'granate', alt: 'Matías Di Benedetto festeja en el vestuario de Universitario' },
+    { id: 3, src: image3, category: 'crema', alt: 'Matías Di Benedetto salta para ganar de cabeza en el área' },
+    { id: 9, src: image9, category: 'granate', alt: 'Matías Di Benedetto de espaldas con el 5, dando indicaciones' },
+    { id: 5, src: image5, category: 'crema', alt: 'Matías Di Benedetto corre mano a mano con un rival' },
+    { id: 4, src: image4, category: 'crema', alt: 'Matías Di Benedetto protege la pelota cuerpo a cuerpo' },
+    { id: 8, src: image8, category: 'granate', alt: 'Matías Di Benedetto atento a la jugada en un partido de Copa Libertadores' },
+    { id: 1, src: image1, category: 'crema', alt: 'Matías Di Benedetto sale con pelota dominada' },
     { id: 6, src: image6, category: 'granate', alt: 'Formación de Universitario en la Copa Libertadores' },
-    { id: 7, src: image7, category: 'granate', alt: 'El 5 de espaldas durante el partido' },
+    { id: 7, src: image7, category: 'granate', alt: 'Matías Di Benedetto, el 5 de Universitario, de espaldas durante el partido' },
   ],
 
   // Notas de prensa. La primera es la destacada: lleva foto y resumen.
