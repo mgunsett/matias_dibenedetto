@@ -10,23 +10,24 @@ export function docToMatch(data) {
   }
 }
 
+// Se muestran hasta que /admin tenga partidos cargados.
 export const defaultMatches = {
   last: {
-    home:      { name: 'Talleres', shield: null },
-    away:      { name: 'Boca Juniors', shield: null },
-    homeScore: 2,
+    home:      { name: 'Alianza Lima', shield: null },
+    away:      { name: 'Universitario', shield: null },
+    homeScore: 0,
     awayScore: 1,
-    date:      '08 Jun 2025',
-    stadium:   'Mario Kempes',
-    competition: 'Liga Profesional',
+    date:      '13 Dic 2026',
+    stadium:   'Alejandro Villanueva',
+    competition: 'Liga 1 · Final',
   },
   next: {
-    home:      { name: 'River Plate', shield: null },
-    away:      { name: 'Talleres', shield: null },
+    home:      { name: 'Universitario', shield: null },
+    away:      { name: 'Rival', shield: null },
     homeScore: null,
     awayScore: null,
-    date:      '22 Jun 2025',
-    stadium:   'Monumental',
-    competition: 'Liga Profesional',
+    date:      'Por confirmar',
+    stadium:   'Estadio a confirmar',
+    competition: 'Liga 1',
   },
 }

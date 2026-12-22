@@ -1,266 +1,253 @@
-import { useState, useEffect, useRef } from 'react'
-import { Box, Flex, Text, HStack, VStack } from '@chakra-ui/react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { gsap } from 'gsap'
+import { useEffect, useRef, useState } from 'react'
+import { Box, Flex, Grid, Image, Link, Text } from '@chakra-ui/react'
+import { FaInstagram } from 'react-icons/fa'
 import { playerData } from '../../data/playerData'
+import useMatches from '../../hooks/useMatches'
+import { teamCode, shieldOf } from '../../utils/matches'
+import { EASE, caps, fine, focus, scrollToSection } from '../../utils/ui'
 
-const MotionBox = motion(Box)
+// Navbar "Cajón con partido": barra con el dorsal, el apellido y "Contacto", y un
+// botón que abre un cajón desde la derecha con las secciones numeradas (marca la
+// activa), el próximo partido y las redes. Transparente arriba, con fondo al bajar.
 
-const navLinks = [
-  { label: 'Home', href: '#hero'},
+const LINKS = [
+  { label: 'Inicio', href: '#hero' },
   { label: 'Estadísticas', href: '#estadisticas' },
-  { label: 'Videos',       href: '#videos' },
-  { label: 'Galería',      href: '#galeria' },
+  { label: 'Clubes', href: '#clubes' },
+  { label: 'Videos', href: '#videos' },
+  { label: 'Galería', href: '#galeria' },
   { label: 'Prensa', href: '#press' },
-]
-
-const mobileLinks = [
-  ...navLinks,
   { label: 'Contacto', href: '#contact' },
 ]
 
-function scrollTo(href) {
-  const target = document.querySelector(href)
-  if (!target) return
-  if (window.__lenis) {
-    window.__lenis.scrollTo(target, { offset: -20 })
-  } else {
-    target.scrollIntoView({ behavior: 'smooth' })
-  }
+function Team({ team }) {
+  const shield = shieldOf(team)
+  return (
+    <Flex direction="column" align="center" gap="6px" {...caps} fontSize="12px" letterSpacing=".14em">
+      {shield ? (
+        <Image src={shield} alt={`Escudo de ${team.name}`} boxSize="42px" objectFit="contain" />
+      ) : (
+        <Grid aria-hidden="true" placeItems="center" boxSize="42px" borderRadius="full" border="1.5px dashed" borderColor="whiteAlpha.600" fontSize="20px" letterSpacing={0}>
+          {team?.name && team.name !== 'Rival' ? team.name.charAt(0) : '?'}
+        </Grid>
+      )}
+      {team?.name === 'Rival' ? 'Rival' : teamCode(team?.name)}
+    </Flex>
+  )
 }
 
+const Kicker = ({ children }) => (
+  <Text {...caps} fontSize="11px" letterSpacing=".26em" opacity={0.75} mb="12px">{children}</Text>
+)
+
 export default function Navbar() {
-  const [scrolled, setScrolled]   = useState(false)
-  const [menuOpen, setMenuOpen]   = useState(false)
-  const navRef                    = useRef(null)
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('#hero')
+  const btnRef = useRef(null)
+  const drawerRef = useRef(null)
+  const { matches } = useMatches()
+  const next = matches.next
+  const socials = playerData.socialMedia
 
+  // Fondo de la barra y sección activa, según el scroll
   useEffect(() => {
-    gsap.fromTo(navRef.current,
-      { y: -60, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', delay: 0.5 }
-    )
+    let raf = 0
+    const update = () => {
+      raf = 0
+      setScrolled(window.scrollY > window.innerHeight * 0.6)
+      const line = window.innerHeight * 0.4
+      let current = LINKS[0].href
+      LINKS.forEach(({ href }) => {
+        const el = document.querySelector(href)
+        if (el && el.getBoundingClientRect().top <= line) current = href
+      })
+      // Al final de la página manda la última sección, aunque sea corta
+      const doc = document.documentElement
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) current = LINKS[LINKS.length - 1].href
+      setActive(current)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
+  // Con el cajón abierto: la página no se mueve, Escape cierra y Tab no sale del menú
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 80)
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
-  }, [])
+    if (!open) return
+    window.__lenis?.stop()
+    document.documentElement.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setOpen(false); btnRef.current?.focus() }
+      if (e.key !== 'Tab') return
+      const items = [btnRef.current, ...drawerRef.current.querySelectorAll('a')]
+      const i = items.indexOf(document.activeElement)
+      e.preventDefault()
+      items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length]?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.__lenis?.start()
+      document.documentElement.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   const handleLink = (e, href) => {
     e.preventDefault()
-    setMenuOpen(false)
-    scrollTo(href)
+    setOpen(false)
+    // Espera a que el scroll de la página vuelva a estar habilitado
+    setTimeout(() => scrollToSection(href), 30)
+  }
+
+  const solid = scrolled && !open
+  const line = {
+    position: 'absolute', right: '15px', h: '2px', bg: 'currentColor', borderRadius: '2px',
+    transition: `transform .5s ${EASE}, opacity .3s`,
   }
 
   return (
-    <Box
-      ref={navRef}
-      as="nav"
-      position="fixed"
-      top={{ base: 3, lg: 2  }}
-      left={0}
-      right={0}
-      zIndex={1000}
-      px={{ base: 4, lg: 4 }}
-      style={{ opacity: 0 }}
-    >
+    <>
       <Flex
-        align="center"
-        justify="space-between"
-        maxW="1100px"
-        mx="auto"
-        px={{ base: 4, lg: 7 }}
-        py={{ base: 1.5, lg: 1 }}
-        borderRadius={{ base: '18px', lg: '10px' }}
-        border="1px solid"
-        borderColor={'brand.amber'}
-        bg={'brand.dark3'}
-        backdropFilter="blur(10px) saturate(140%)"
-        boxShadow={scrolled
-          ? '0 10px 34px rgba(0,0,0,0.40)'
-          : '0 6px 26px rgba(0,0,0,0.22)'}
-        transition="background 0.35s, border-color 0.35s, box-shadow 0.35s"
+        as="header" position="fixed" top={0} left={0} right={0} zIndex={1003}
+        align="center" justify="space-between" color="white" pointerEvents="none"
+        px={{ base: '16px', lg: '48px' }} py={{ base: '12px', lg: solid ? '12px' : '18px' }}
+        bg={solid ? 'rgba(33,31,30,.92)' : 'transparent'}
+        backdropFilter={solid ? 'blur(10px)' : 'none'}
+        boxShadow={solid ? '0 1px 0 rgba(255,255,255,.12)' : 'none'}
+        transition={`background .45s ${EASE}, box-shadow .45s ${EASE}, padding .45s ${EASE}`}
+        sx={{ '& > *': { pointerEvents: 'auto' } }}
       >
-        {/* Logo */}
-        <Text
-          fontFamily='"Dela Gothic One", sans-serif'
-          fontSize="2xl"
-          letterSpacing="wider"
-          color="brand.amber"
-          cursor="pointer"
-          onClick={(e) => handleLink(e, '#hero')}
-          _hover={{ color: 'brand.brown' }}
-          transition="color 0.2s"
+        <Flex
+          as="a" href="#hero" onClick={(e) => handleLink(e, '#hero')} aria-label={`Inicio · ${playerData.shortName}`}
+          align="center" gap="12px" borderRadius="full" _focusVisible={focus}
         >
-          {playerData.initials}<Box as="span" color="brand.gray2">_</Box>
-        </Text>
+          <Grid as="span" placeItems="center" boxSize="44px" borderRadius="full" bg="brand.wine" fontFamily="heading" fontSize="26px" lineHeight={1} pt="2px">
+            {playerData.number}
+          </Grid>
+          <Box as="span" display={{ base: 'none', md: 'block' }} {...caps} fontSize="13px" letterSpacing=".16em" lineHeight={1.2}>
+            {playerData.lastName}
+            <Box as="small" display="block" fontSize="11px" fontWeight={500} letterSpacing=".2em" opacity={0.75}>
+              {playerData.position} · {playerData.currentClub}
+            </Box>
+          </Box>
+        </Flex>
 
-        {/* Desktop links */}
-        <HStack spacing={1} display={{ base: 'none', lg: 'flex' }}>
-          {navLinks.map((link) => (
-            <Text
-              key={link.href}
-              as="a"
-              href={link.href}
-              onClick={(e) => handleLink(e, link.href)}
-              position="relative"
-              px={4}
-              py={2}
-              borderRadius="10px"
-              fontFamily='"Dela Gothic One", sans-serif'
-              fontSize="2xs"
-              fontWeight="100"
-              letterSpacing="wider"
-              textTransform="uppercase"
-              color="brand.amber"
-              cursor="pointer"
-              transition="color 0.25s"
-              _before={{
-                content: '""',
-                position: 'absolute',
-                inset: 0,
-                borderRadius: '10px',
-                bg: 'linear-gradient(135deg, rgba(77,147,214,0.22) 0%, rgba(30,95,168,0.10) 100%)',
-                opacity: 0,
-                transform: 'scale(0.92)',
-                transition: 'opacity 0.25s, transform 0.25s',
-                pointerEvents: 'none',
-              }}   
-              _hover={{
-                color: 'white',
-                _before: { opacity: 1, transform: 'scale(1)' },
-                _after: { width: '40%' },
-              }}
-            >
-              <Box as="span" position="relative" zIndex={1}>
-                {link.label}
-              </Box>
-            </Text>
-          ))}
-        </HStack>
-
-        {/* CTA desktop */}
-        <Box
-          as="a"
-          href="#contact"
-          onClick={(e) => handleLink(e, '#contact')}
-          display={{ base: 'none', lg: 'block' }}
-          px={'10px'}
-          py={'5px'}
-          bg="brand.amber"
-          border="1px solid"
-          borderColor='brand.amberLight'
-          borderRadius={'5px'}
-          fontFamily='heading'
-          fontSize="xs"
-          fontWeight="600"
-          letterSpacing="2px"
-          textTransform="uppercase"
-          color="brand.brownLight"
-          cursor="pointer"
-          transition="all 0.2s"
-          _hover={{ bg: 'brand.brown', color: 'white' }}
-        >
-          Contacto
-        </Box>
-
-        {/* Hamburger mobile */}
-        <Box
-          display={{ base: 'flex', lg: 'none' }}
-          flexDir="column"
-          gap="5px"
-          cursor="pointer"
-          onClick={() => setMenuOpen(!menuOpen)}
-          p={2}
-        >
-          {[0, 1, 2].map((i) => (
-            <Box
-              key={i}
-              w="22px"
-              h="1.5px"
-              bg="white"
-              transition="all 0.25s"
-              transform={
-                menuOpen
-                  ? i === 0 ? 'rotate(45deg) translate(4.5px, 4.5px)'
-                  : i === 1 ? 'scaleX(0)'
-                  : 'rotate(-45deg) translate(4.5px, -4.5px)'
-                  : 'none'
-              }
-            />
-          ))}
-        </Box>
+        <Flex align="center" gap="14px">
+          <Box
+            as="a" href="#contact" onClick={(e) => handleLink(e, '#contact')} display={{ base: 'none', md: 'block' }}
+            {...caps} fontSize="12px" letterSpacing=".2em" px="18px" py="12px" border="1.5px solid currentColor" borderRadius="full"
+            visibility={open ? 'hidden' : 'visible'} opacity={open ? 0 : 1}
+            transition="background .3s, color .3s, border-color .3s, opacity .3s" _focusVisible={focus}
+            sx={fine({ '&:hover': { bg: 'brand.amber', color: 'brand.onAmber', borderColor: 'brand.amber' } })}
+          >
+            Contacto
+          </Box>
+          <Box
+            as="button" ref={btnRef} type="button" position="relative" boxSize={{ base: '48px', md: '52px' }} borderRadius="14px"
+            bg={open ? 'brand.amber' : 'brand.wine'} color={open ? 'brand.onAmber' : 'white'}
+            transition={`background .3s ${EASE}, color .3s ${EASE}, transform .14s ${EASE}`}
+            _active={{ transform: 'scale(.96)' }} _focusVisible={focus}
+            aria-expanded={open} aria-controls="menu-cajon" aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Box as="i" {...line} top="calc(50% - 1px)" left="15px" transform={open ? 'rotate(45deg)' : 'translateY(-6px)'} />
+            <Box as="i" {...line} top="calc(50% - 1px)" left="15px" opacity={open ? 0 : 1} />
+            <Box as="i" {...line} top="calc(50% - 1px)" left={open ? '15px' : '23px'} transform={open ? 'rotate(-45deg)' : 'translateY(6px)'} />
+          </Box>
+        </Flex>
       </Flex>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <MotionBox
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            display={{ base: 'block', lg: 'none' }}
-            maxW="1400px"
-            mx="auto"
-            mt={3}
-            borderRadius="18px"
-            border="1px solid rgba(255,255,255,0.12)"
-            bg="rgba(5,11,20,0.65)"
-            backdropFilter="blur(20px) saturate(140%)"
-            boxShadow="0 10px 34px rgba(0,0,0,0.40)"
-            overflow="hidden"
-          >
-            <VStack align="stretch" spacing={0} py={2} px={2}>
-              {mobileLinks.map((link, i) => (
-                <MotionBox
-                  key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  w="full"
-                >
-                  <Flex
-                    as="a"
-                    href={link.href}
-                    onClick={(e) => handleLink(e, link.href)}
-                    align="center"
-                    gap={3}
-                    py={3}
-                    px={3}
-                    borderRadius="12px"
-                    _hover={{ color: 'brand.brown', bg: 'whiteAlpha.50' }}
-                    transition="color 0.2s, background 0.2s"
-                    cursor="pointer"
-                  >
-                    <Text
-                      as="span"
-                      fontFamily="mono"
-                      fontSize="2xs"
-                      fontWeight="600"
-                      letterSpacing="wider"
-                      color="brand.amberLight"
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </Text>
-                    <Text
-                      fontFamily="mono"
-                      fontSize="lg"
-                      fontWeight="600"
-                      letterSpacing="wider"
-                      textTransform="uppercase"
-                      color="whiteAlpha.800"
-                    >
-                      {link.label}
-                    </Text>
-                  </Flex>
-                </MotionBox>
-              ))}
-            </VStack>
-          </MotionBox>
-        )}
-      </AnimatePresence>
-    </Box>
+      {/* Fondo que oscurece la página */}
+      <Box
+        position="fixed" inset={0} zIndex={1001} bg="rgba(23,21,20,.6)" aria-hidden="true" onClick={() => setOpen(false)}
+        opacity={open ? 1 : 0} visibility={open ? 'visible' : 'hidden'}
+        transition={`opacity .5s ${EASE}, visibility 0s ${open ? '0s' : '.5s'}`}
+      />
+
+      {/* Cajón */}
+      <Flex
+        as="aside" id="menu-cajon" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Menú" data-lenis-prevent
+        position="fixed" top={0} right={0} bottom={0} zIndex={1002} w="min(480px, 100%)" bg="brand.wineDeep" color="white"
+        direction="column" overflowY="auto" overflowX="hidden"
+        px={{ base: '22px', md: '40px' }} pt={{ base: '84px', md: '96px' }} pb={{ base: '22px', md: '32px' }}
+        transform={open ? 'none' : 'translateX(102%)'} visibility={open ? 'visible' : 'hidden'}
+        transition={`transform .7s ${EASE}, visibility 0s ${open ? '0s' : '.7s'}`}
+        sx={{ '@media (prefers-reduced-motion: reduce)': { transition: 'none', '& *': { transition: 'none !important' } } }}
+      >
+        <Text
+          as="span" aria-hidden="true" position="absolute" right="10px" top="40px" fontFamily="heading"
+          fontSize={{ base: '260px', md: '420px' }} lineHeight={0.8} opacity={0.07} pointerEvents="none"
+        >
+          {playerData.number}
+        </Text>
+
+        <Kicker>Secciones</Kicker>
+        <Box as="nav" aria-label="Principal">
+          {LINKS.map((l, i) => {
+            const on = active === l.href
+            const delay = open ? `${0.1 + i * 0.045}s` : '0s'
+            return (
+              <Flex
+                key={l.href} as="a" href={l.href} onClick={(e) => handleLink(e, l.href)} aria-current={on ? 'location' : undefined}
+                align="center" py={{ base: '10px', md: '11px' }} borderBottom="1px solid" borderColor="whiteAlpha.300"
+                fontFamily="heading" fontSize={{ base: '34px', md: '42px' }} lineHeight={1} letterSpacing=".03em" textTransform="uppercase"
+                color={on ? 'brand.amber' : 'white'}
+                opacity={open ? 1 : 0} transform={open ? 'none' : 'translateX(40px)'}
+                transition={`transform .7s ${EASE} ${delay}, opacity .5s ${EASE} ${delay}`}
+                _focusVisible={focus}
+                sx={fine({ '&:hover [data-label]': { transform: 'translateX(10px)' } })}
+              >
+                {on && <Box as="i" boxSize="10px" borderRadius="full" bg="brand.amber" mr="12px" flexShrink={0} />}
+                <Box as="span" data-label flex={1} transition={`transform .4s ${EASE}`}>{l.label}</Box>
+                <Box as="small" fontFamily="mono" fontSize="13px" letterSpacing=".2em" opacity={on ? 1 : 0.7}>
+                  {String(i + 1).padStart(2, '0')}
+                </Box>
+              </Flex>
+            )
+          })}
+        </Box>
+
+        <Box mt="auto" pt="26px" position="relative">
+          {next && (
+            <>
+              <Kicker>Próximo partido{next.competition ? ` · ${next.competition}` : ''}</Kicker>
+              <Grid
+                templateColumns="1fr auto 1fr" alignItems="center" gap="10px" p="16px" borderRadius="16px"
+                bg="whiteAlpha.100" border="1px solid" borderColor="whiteAlpha.200"
+                opacity={open ? 1 : 0} transform={open ? 'none' : 'translateY(20px)'}
+                transition={`transform .7s ${EASE} .3s, opacity .5s ${EASE} .3s`}
+              >
+                <Team team={next.home} />
+                <Box {...caps} fontWeight={500} textAlign="center" fontSize="12px" letterSpacing=".12em">
+                  {next.date}
+                  <Text as="b" display="block" fontFamily="heading" fontWeight={400} fontSize="30px" lineHeight={1} my="4px" color="brand.amber">VS</Text>
+                  {next.stadium}
+                </Box>
+                <Team team={next.away} />
+              </Grid>
+            </>
+          )}
+          <Flex gap="10px" mt="14px" opacity={open ? 1 : 0} transition="opacity .5s .4s">
+            {socials.map((s) => (
+              <Link
+                key={s.label} href={s.url} isExternal flex={1} minW={0} display="flex" alignItems="center" justifyContent="center" gap="8px"
+                p="13px 8px" borderRadius="12px" bg="brand.amber" color="brand.onAmber" {...caps} fontSize="12px" letterSpacing=".12em"
+                transition={`transform .14s ${EASE}`} _active={{ transform: 'scale(.97)' }} _hover={{ textDecoration: 'none' }} _focusVisible={focus}
+              >
+                {s.image ? <Image src={s.image} alt="" boxSize="18px" objectFit="contain" /> : <FaInstagram size={16} aria-hidden="true" />}
+                {s.label}
+              </Link>
+            ))}
+          </Flex>
+        </Box>
+      </Flex>
+    </>
   )
 }

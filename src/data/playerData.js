@@ -25,17 +25,19 @@ import image7 from '@assets/gallery/image7.webp'
 import image8 from '@assets/gallery/image8.webp'
 import image9 from '@assets/gallery/image9.webp'
 import image10 from '@assets/gallery/image10.webp'
-//Video
-import photoGraph from '@assets/perfil_video.webp'
-//Prensa
-import logo1 from '@assets/logos/logo1.webp'
-import logo2 from '@assets/logos/logo2.webp'
-import logo3 from '@assets/logos/logo3.webp'
 //Redes
 import transfermkt from '@assets/contact2.svg'
 import ledsports from '@assets/contact3.webp'
 import moon from '@assets/contact4.webp'
 
+
+// Edad a hoy, a partir de la fecha de nacimiento
+const BIRTH = { day: 19, month: 11, year: 1992 }
+function ageToday() {
+  const now = new Date()
+  const hadBirthday = now.getMonth() + 1 > BIRTH.month || (now.getMonth() + 1 === BIRTH.month && now.getDate() >= BIRTH.day)
+  return now.getFullYear() - BIRTH.year - (hadBirthday ? 0 : 1)
+}
 
 const name = 'MATIAS'
 const fullName = 'DI BENEDETTO'
@@ -45,17 +47,19 @@ export const playerData = {
   fullName,
   initials: `${name[0]}${fullName[0]}`,
   displayName: `${name} ${fullName}`,
+  shortName: 'Matías Di Benedetto',
+  lastName: 'Di Benedetto',
   number: 5,
   position: 'Defensa Central',
   positionShort: 'DC',
   nationality: 'Argentina',
   nationalityFlag: argentina,
-  age: 33,
+  age: ageToday(),
   height: '1.84m',
   weight: '80kg',
   foot: 'Izquierdo',
   birthDate: '19 / 11 / 1992',
-  birthPlace: 'Jose Marmol, Argentina',
+  birthPlace: 'José Mármol, Argentina',
   currentClub: 'Universitario',
   logoCurrentClub: universitario,
   image: polaco1,
@@ -75,7 +79,7 @@ export const playerData = {
     { label: 'Goles',       value: 2 },
     { label: 'Intercepciones', value: 5  },
     { label: 'Tiros al arco', value: 10  },
-    { label: 'Min / Part.', value: "3,424'" },
+    { label: 'Min / Part.', value: "3.424'" },
     { label: 'Valoración', value: 7.6  },
 
   ],
@@ -86,7 +90,7 @@ export const playerData = {
       country: 'Perú',
       years:   '2023 — Actualidad',
       logo:    universitario,
-      titles:  ['Campeon de la Liga 1 - 2023', 'Campeon de la Liga 1 - 2024', 'Campeon de la Liga 1 - 2025'],
+      titles:  ['Liga 1 2023', 'Liga 1 2024', 'Liga 1 2025'],
       info:    '',
     },
     {
@@ -106,12 +110,12 @@ export const playerData = {
       info:    '',
     },
     {
-      name:    'Gimnasia y Esgrima de Jujuy',
+      name:    'Gimnasia de Jujuy',
       country: 'Argentina',
       years:   '2018',
       logo:    escudoGimnasiaJujuy,
       titles:  [],
-      info:    'Prestamo',
+      info:    'Préstamo',
     },
     {
       name:    'Almagro',
@@ -130,7 +134,7 @@ export const playerData = {
       info:    '',
     },
     {
-      name:    'C.A Unión de Mar del Plata',
+      name:    'Unión de Mar del Plata',
       country: 'Argentina',
       years:   '2014',
       logo:    escudoUniMardel,
@@ -143,52 +147,73 @@ export const playerData = {
     {
       id: 'v1',
       instagramId: 'DS3kqlVjokC',
-      title: 'Highlight 2025',
-      fullTitle: 'Matias Di Benedetto | Jugadas destacadas 2025',
-      season: 'Highlight 2025',
-      league: 'LIGA 1 2025',
-      thumbnail: image7,
-      cover: image7,
-      category: 'Goles',
+      fullTitle: 'Jugadas destacadas 2025',
+      club: 'Universitario',
+      year: "'25",
+      league: 'Liga 1 2025',
+      cover: image4,
     },
     {
       id: 'v2',
       instagramId: 'DPANDAIjS8S',
-      title: 'Gol y jugadas',
-      fullTitle: 'Matias Di Benedetto | Compilado de goles',
-      season: 'Gol y jugadas',
-      league: 'LIGA 1 2025',
-      thumbnail: image5,
+      fullTitle: 'Gol y jugadas',
+      club: 'Universitario',
+      year: "'25",
+      league: 'Liga 1 2025',
       cover: image5,
-      category: 'Goles',
     },
     {
       id: 'v3',
       instagramId: 'C1iDaZ6uAYa',
-      title: 'Highlight 2023',
-      fullTitle: 'Matias Di Benedetto | Asistencias y juego',
-      season: 'Highlight 2023',
-      league: 'LIGA 1 2023',
-      thumbnail: image2,
+      fullTitle: 'Highlight 2023',
+      club: 'Universitario',
+      year: "'23",
+      league: 'Liga 1 2023',
       cover: image2,
-      category: 'Highlights',
     },
   ],
 
-
+  // Pestañas de la galería: cada foto lleva la clave de su camiseta en `category`
+  galleryTabs: [
+    { key: 'crema', label: 'De crema' },
+    { key: 'granate', label: 'De granate' },
+  ],
 
   gallery: [
-    { id: 1, src: image1, alt: 'Nicolas Silva', caption: 'Cusco FC', category: 'Partido', aspect: 'wide' },
-    { id: 2, src: image2, alt: 'Nicolas Silva', caption: 'Cusco FC',    category: 'Festejo', aspect: 'tall' },
-    { id: 3, src: image3, alt: 'Nicolas Silva', caption: 'Cusco FC', category: 'Entrenamiento', aspect: 'square' },
-    { id: 4, src: image4, alt: 'Nicolas Silva', caption: 'Cusco FC',     category: 'Partido', aspect: 'wide' },
-    { id: 5, src: image5, alt: 'Nicolas Silva', caption: 'Cusco FC',   category: 'Equipo',  aspect: 'wide' },
-    { id: 6, src: image6, alt: 'Nicolas Silva', caption: 'Cusco FC',       category: 'Retrato', aspect: 'tall' },
-    { id: 7, src: image7, alt: 'Nicolas Silva', caption: 'Cusco FC', category: 'Partido', aspect: 'wide' },
-    { id: 8, src: image8, alt: 'Nicolas Silva', caption: 'Cusco FC',     category: 'Partido', aspect: 'wide' },
-    { id: 9, src: image9, alt: 'Nicolas Silva', caption: 'Cusco FC', category: 'Partido', aspect: 'wide' },
-    { id: 10, src: image10, alt: 'Nicolas Silva', caption: 'Cusco FC',     category: 'Partido', aspect: 'wide' },
+    { id: 2, src: image2, category: 'crema', alt: 'Di Benedetto saca un pase largo con la zurda' },
+    { id: 10, src: image10, category: 'granate', alt: 'Festejo en el vestuario de Universitario' },
+    { id: 3, src: image3, category: 'crema', alt: 'Salto para ganar de cabeza en el área' },
+    { id: 9, src: image9, category: 'granate', alt: 'De espaldas con el 5, dando indicaciones' },
+    { id: 5, src: image5, category: 'crema', alt: 'Carrera mano a mano con un delantero rival' },
+    { id: 4, src: image4, category: 'crema', alt: 'Cuerpo a cuerpo para proteger la pelota' },
+    { id: 8, src: image8, category: 'granate', alt: 'Atento a la jugada en un partido de Copa Libertadores' },
+    { id: 1, src: image1, category: 'crema', alt: 'Salida con pelota dominada' },
+    { id: 6, src: image6, category: 'granate', alt: 'Formación de Universitario en la Copa Libertadores' },
+    { id: 7, src: image7, category: 'granate', alt: 'El 5 de espaldas durante el partido' },
+  ],
 
+  // Notas de prensa. La primera es la destacada: lleva foto y resumen.
+  press: [
+    {
+      outlet: 'Infobae',
+      date: '06 Dic 2026',
+      title: '"Fue un año difícil y estamos en otra final"',
+      summary: 'Puso en valor la campaña de Universitario tras ganar la semifinal.',
+      photo: image8,
+      url: 'https://www.infobae.com/peru/deportes/2026/12/06/matias-di-benedetto-pone-en-valor-la-campana-de-universitario-en-la-liga-1-2026-fue-un-ano-dificil-y-estamos-en-otra-final/',
+    },
+    {
+      outlet: 'Depor',
+      date: '23 Dic 2025',
+      title: 'Universitario anunció la renovación de Matías di Benedetto: ¿Jugará como peruano en 2026?',
+      url: 'https://depor.com/futbol-peruano/descentralizado/universitario-renovacion-de-di-benedetto-hasta-2027-siguen-tramites-para-su-nacionalizacion-y-jugar-como-peruano-noticia/',
+    },
+    {
+      outlet: 'RPP',
+      date: '08 Dic 2023',
+      title: "El 'Tano' se queda en Universitario: Matías Di Benedetto firmó su renovación para el centenario crema",
+      url: 'https://rpp.pe/futbol/descentralizado/universitario-matias-di-benedetto-firmo-su-renovacion-para-el-centenario-crema-en-2024-noticia-1521349',
+    },
   ],
 
   socialMedia: [
@@ -217,14 +242,16 @@ export const playerData = {
       label:      'Moon Sports Group',
       image:       moon,
       handle:     '@moonsportsgroup_',
+      for:        'Clubes y transferencias',
       url:        'https://www.instagram.com/moonsportsgroup_/',
       hoverColor: 'rgba(139,69,19,0.18)',
     },
     {
       title:      'Contacto Marketing',
-      label:      'led sports marketing',
+      label:      'LED Sports',
       image: ledsports,
       handle:     '@_ledsports',
+      for:        'Marcas y acciones comerciales',
       url:        'https://www.instagram.com/_ledsports/',
       hoverColor: 'rgba(212,168,75,0.18)',
     },
