@@ -126,9 +126,9 @@ export function MarcadorStats() {
   return (
     <Box ref={rootRef}>
       <Grid data-board templateColumns={{ base: '1fr', md: '1.1fr 1fr' }} gap="2px" bg="brand.line" border="1px solid" borderColor="brand.line">
-        <Flex direction="column" justify="space-between" gap="10px" bg="brand.wine" color="white" p={{ base: '24px', md: 'clamp(22px, 3.6vh, 38px) 38px' }} minH={{ md: '340px', lg: 'clamp(340px, 52vh, 580px)' }}>
+        <Flex direction="column" justify="space-between" gap="10px" bg="brand.wine" color="white" p={{ base: '24px', md: 'clamp(18px, 3.4vh, 38px) 38px' }} minH={{ md: '340px', lg: 'clamp(290px, 50vh, 580px)' }}>
           <Text {...caps} fontSize="13px" letterSpacing=".24em">{main.label}</Text>
-          <Text fontFamily="heading" lineHeight={0.82} letterSpacing="-.02em" fontSize={{ base: '44vw', md: 'clamp(150px, 22vw, 320px)', lg: 'clamp(170px, min(22vw, 34vh), 380px)' }} sx={tabular}>
+          <Text fontFamily="heading" lineHeight={0.82} letterSpacing="-.02em" fontSize={{ base: '44vw', md: 'clamp(150px, 22vw, 320px)', lg: 'clamp(140px, min(22vw, 32vh), 380px)' }} sx={tabular}>
             {main.value}
           </Text>
           <Text fontFamily="mono" fontSize="16px" fontWeight={500} lineHeight={1.35} maxW="30ch">
@@ -141,7 +141,7 @@ export function MarcadorStats() {
             const wide = odd && i === tiles.length - 1
             return (
               <Flex
-                key={t.label} bg="brand.surface" p={{ base: '18px', md: '24px 26px' }} gap="18px" justify="space-between"
+                key={t.label} bg="brand.surface" p={{ base: '18px', md: '24px 26px', lg: 'clamp(12px, 2.6vh, 28px) 26px' }} gap={{ base: '18px', lg: 'clamp(8px, 1.8vh, 18px)' }} justify="space-between"
                 gridColumn={wide ? 'span 2' : undefined} direction={wide ? 'row' : 'column'} align={wide ? 'flex-end' : 'stretch'}
               >
                 <Text {...caps} fontSize="12px" letterSpacing={{ base: '.14em', md: '.22em' }} color="brand.gray">{t.label}</Text>

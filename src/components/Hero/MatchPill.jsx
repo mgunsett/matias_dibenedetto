@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Box, Flex, Grid, Image, Text } from '@chakra-ui/react'
 import { FiChevronUp } from 'react-icons/fi'
-import { teamCode, shieldOf } from '../../utils/matches'
+import { isTbd, teamCode, shieldOf } from '../../utils/matches'
 import { EASE, caps, focus } from '../../utils/ui'
 
 // Partidos "Píldora": lo mínimo a la vista (próximo partido y fecha). Al tocarla se
 // abre hacia arriba una tarjeta con el último resultado y el próximo partido.
 
-const code = (team) => (team?.name === 'Rival' ? 'Rival' : teamCode(team?.name))
 const hasScore = (m) => m?.homeScore != null && m?.awayScore != null
 
 function Shield({ team, size }) {
@@ -18,7 +17,7 @@ function Shield({ team, size }) {
       as="span" aria-hidden="true" placeItems="center" boxSize={size} flexShrink={0} borderRadius="full" border="1.5px dashed" borderColor="brand.gray"
       color="brand.gray" fontFamily="mono" fontWeight={700} fontSize={`calc(${size} * .5)`} lineHeight={1} letterSpacing={0}
     >
-      {team?.name && team.name !== 'Rival' ? team.name.charAt(0) : '?'}
+      {isTbd(team) ? '?' : team.name.charAt(0)}
     </Grid>
   )
 }
@@ -123,11 +122,11 @@ export default function MatchPill({ last, next }) {
         </Box>
         <Flex as="span" align="center" gap="7px" fontFamily="heading" fontSize="22px" lineHeight={1} letterSpacing=".03em" textTransform="uppercase" whiteSpace="nowrap">
           <Shield team={main.home} size="22px" />
-          {code(main.home)}
+          {teamCode(main.home?.name)}
           <Box as="span" fontFamily="mono" fontWeight={700} fontSize="12px" textTransform="none" color="brand.gray">
             {crossed ? `${main.homeScore}-${main.awayScore}` : 'vs'}
           </Box>
-          {code(main.away)}
+          {teamCode(main.away?.name)}
           <Shield team={main.away} size="22px" />
         </Flex>
         <Grid as="span" placeItems="center" h="36px" px={{ base: '11px', md: '14px' }} borderRadius="full" bg="brand.wine" {...caps} fontSize={{ base: '12px', md: '13px' }} letterSpacing=".08em" whiteSpace="nowrap">

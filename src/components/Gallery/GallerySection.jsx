@@ -129,7 +129,7 @@ export default function GallerySection() {
         </Flex>
 
         <Grid data-reveal templateColumns={`repeat(${wide ? 6 : cols}, 1fr)`} autoFlow="dense"
-              autoRows={{ base: '42vw', md: 'clamp(150px, 15vw, 230px)', lg: 'minmax(124px, 1fr)' }} templateRows={{ lg: `repeat(${rows}, minmax(124px, 1fr))` }} flex={{ lg: '1 1 auto' }}
+              autoRows={{ base: '42vw', md: 'clamp(150px, 15vw, 230px)', lg: 'minmax(116px, 1fr)' }} templateRows={{ lg: `repeat(${rows}, minmax(116px, 1fr))` }} flex={{ lg: '1 1 auto' }}
               gap={{ base: '6px', md: '8px' }}>
           {shown.map((g, i) => {
             const [w, h] = shapes[i]
