@@ -4,7 +4,7 @@ import { FaInstagram } from 'react-icons/fa'
 import { playerData } from '../../data/playerData'
 import useReveal from '../../hooks/useReveal'
 import SectionTitle from '../UI/SectionTitle'
-import { EASE, caps, fine, focus } from '../../utils/ui'
+import { EASE, caps, fine, focus, screen, title } from '../../utils/ui'
 
 // Contacto "Directorio": a la izquierda la invitación y a la derecha una fila por
 // contacto, que abre directo su Instagram.
@@ -27,8 +27,8 @@ export default function ContactSection() {
   useReveal(ref)
 
   return (
-    <Box as="section" id="contact" ref={ref} bg="brand.base" px={{ base: 5, lg: '60px' }} py={{ base: 16, lg: 24 }}>
-      <Grid maxW="1400px" mx="auto" templateColumns={{ base: '1fr', lg: '1fr 1.6fr' }} gap={{ base: 7, lg: '60px' }}>
+    <Box as="section" id="contact" ref={ref} bg="brand.base" {...screen} minH={{ lg: 'calc(100vh - 170px)' }}>
+      <Grid w="100%" maxW="1680px" mx="auto" templateColumns={{ base: '1fr', lg: '1fr 1.6fr' }} gap={{ base: 7, lg: '60px' }}>
         <Box data-reveal>
           <SectionTitle eyebrow="Hablemos" title="Contacto" mb={{ base: 5, md: 9 }} />
           <Text fontFamily="body" fontSize="16px" lineHeight={1.55} color="#D9D4CB" maxW="34ch">
@@ -54,7 +54,7 @@ export default function ContactSection() {
               <Grid
                 as="a" href={r.url} {...external} aria-label={`Escribir a ${r.label} por Instagram (${r.handle})`}
                 templateColumns={{ base: '56px 1fr auto', md: '72px 1fr auto' }} gap={{ base: '14px', md: '24px' }} alignItems="center"
-                py={{ base: '20px', md: '26px' }} borderBottom="1px solid" borderColor="brand.line" color="white" _focusVisible={focus}
+                py={{ base: '20px', md: 'clamp(18px, 3vh, 32px)' }} borderBottom="1px solid" borderColor="brand.line" color="white" _focusVisible={focus}
                 sx={fine({
                   '& .move': { transition: `transform .3s ${EASE}` }, '&:hover .move': { transform: 'translateX(10px)' },
                   '&:hover .arrow': { bg: 'brand.amber', color: 'brand.onAmber' },
@@ -65,7 +65,7 @@ export default function ContactSection() {
                 </Grid>
                 <Box className="move" minW={0}>
                   <Text {...caps} fontSize="12px" letterSpacing={{ base: '.14em', md: '.2em' }} color="brand.wineText">{r.title}</Text>
-                  <Text as="h3" {...caps} fontSize={{ base: '23px', md: 'clamp(24px, 2.2vw, 32px)' }} lineHeight={1.05} mt="4px">{r.label}</Text>
+                  <Text as="h3" {...title} fontSize={{ base: '17px', md: 'clamp(20px, 1.8vw, 28px)' }} lineHeight={1.15} mt="4px">{r.label}</Text>
                   <Text fontFamily="mono" fontWeight={500} fontSize="15px" color="brand.gray" mt="4px">{r.handle} · {r.for}</Text>
                 </Box>
                 <Flex align="center" gap="10px" {...caps} fontSize="13px" letterSpacing=".14em" color="brand.amber">
