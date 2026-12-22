@@ -36,6 +36,16 @@ const brandDark = {
   boneWarm:   '#E3D4B1', // crema arena (detalles)
   rec:        '#E5484D', // rojo del indicador REC
   bgRef:      '#b0857321', // bg de hover en cajas (guiño camiseta alterna)
+  // Superficies y acentos de las secciones (tomados del hero)
+  base:       '#211F1E', // fondo de las secciones
+  deep:       '#171514', // fondo más oscuro (visores, tarjetas flotantes)
+  surface:    '#2A2725', // cajas sobre el fondo
+  surface2:   '#3B322E', // hover y discos de logos
+  line:       '#FFFFFF1F', // divisores
+  wine:       '#8B4149', // vino (bloques y botones)
+  wineDeep:   '#74333B', // vino oscuro (cajón del menú)
+  wineText:   '#C27A81', // vino legible en textos chicos
+  onAmber:    '#211F1E', // texto sobre arena
 }
 
 // ─── PALETA CLARA — inspirada en la camiseta titular crema ─────────
@@ -60,6 +70,15 @@ const brandLight = {
   boneWarm:   '#8A1E22', // granate (detalles/labels)
   rec:        '#C1121F', // rojo del indicador REC
   bgRef:      '#9e1b1e12', // bg de hover en cajas
+  base:       '#F5EFDE',
+  deep:       '#EFE6CF',
+  surface:    '#FCF8EC',
+  surface2:   '#EFE8D2',
+  line:       '#24171826',
+  wine:       '#9E1B1E',
+  wineDeep:   '#701316',
+  wineText:   '#9E1B1E',
+  onAmber:    '#FFFFFF',
 }
 
 // Elegí la paleta de la landing:

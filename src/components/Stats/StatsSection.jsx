@@ -14,6 +14,9 @@ import { DossierStats } from './DossierStats.jsx'
 import { RingsStats } from './RingsStats.jsx'
 import { ClubsVertical } from './ClubsVertical.jsx'
 import { ClubsCards } from './ClubsCards.jsx'
+import { MarcadorStats } from './MarcadorStats.jsx'
+import { ClubsGrid } from './ClubsGrid.jsx'
+import SectionTitle from '../UI/SectionTitle'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,14 +24,16 @@ gsap.registerPlugin(ScrollTrigger)
 //  'bento'   → original de 3 columnas (datos / temporada / habilidades)
 //  'radar'   → radar hexagonal con perfil y temporada a los lados
 //  'dossier' → informe de scouting
-//  'anillos' → anillos de progreso circulares (nuevo)
-const STATS_DESIGN = 'dossier'
+//  'anillos' → anillos de progreso circulares
+//  'marcador' → partidos en un bloque gigante, tablero, ficha y radar con barras
+const STATS_DESIGN = 'marcador'
 
 // Diseño de la trayectoria de clubes:
 //  'carrusel' → línea de tiempo horizontal con arrastre (original)
 //  'vertical' → línea de tiempo vertical alternada (nuevo)
-//  'tarjetas' → vitrina horizontal de fichas con barra de progreso (nuevo)
-const CLUBS_DESIGN = 'tarjetas'
+//  'tarjetas' → vitrina horizontal de fichas con barra de progreso
+//  'grilla'   → una baldosa por club con el escudo de fondo y los totales al final
+const CLUBS_DESIGN = 'grilla'
 
 function BioCard() {
   const BIO = [
@@ -530,33 +535,25 @@ export default function StatsSection() {
       as="section"
       id="estadisticas"
       ref={sectionRef}
-      bg="brand.dark"
+      bg="brand.base"
       pt={{ base: 16, lg: 20 }}
       pb={{ base: 16, lg: 20 }}
-      px={{ base: 2, lg: 10 }}
+      px={{ base: 5, lg: '60px' }}
       borderTopLeftRadius={{ base: '14px', lg: '22px' }}
       borderTopRightRadius={{ base: '14px', lg: '22px' }}
       boxShadow="0 -24px 80px rgba(0,0,0,0.65)"
     >
       <Box maxW="1400px" mx="auto">
         {/* Header */}
-        <Flex align="flex-end" justify="space-between" mb={10}>
-          <Box ref={titleRef}>
-            <Text fontFamily='"mono", monospace' fontSize="10px" color="brand.bone"
-                  textTransform="uppercase" letterSpacing="widest" >
-              {seasonTitle(season, 'Temporada 2025 / 2026')}
-            </Text>
-            <Text as="h2" fontFamily='"Dela Gothic One", sans-serif' fontWeight="bold" fontSize={{ base: '3xl', lg: '4xl' }}
-                  color="brand.amber" lineHeight={1}>
-              Estadísticas
-            </Text>
-          </Box>
-        </Flex>
+        <Box ref={titleRef} mb={{ base: 7, md: '44px' }}>
+          <SectionTitle eyebrow={seasonTitle(season, 'Temporada 2025 / 2026')} title="Estadísticas" />
+        </Box>
 
-        {/* Contenido: según STATS_DESIGN ('bento' | 'radar' | 'dossier' | 'anillos') */}
+        {/* Contenido: según STATS_DESIGN ('bento' | 'radar' | 'dossier' | 'anillos' | 'marcador') */}
         {STATS_DESIGN === 'radar' && <RadarStats />}
         {STATS_DESIGN === 'dossier' && <DossierStats />}
         {STATS_DESIGN === 'anillos' && <RingsStats />}
+        {STATS_DESIGN === 'marcador' && <MarcadorStats />}
         {STATS_DESIGN === 'bento' && (
           <Grid
             templateColumns={{ base: '1fr', md: '1fr 1fr', lg: '1fr 1.1fr 1fr' }}
@@ -568,10 +565,11 @@ export default function StatsSection() {
           </Grid>
         )}
 
-        {/* Trayectoria: según CLUBS_DESIGN ('carrusel' | 'vertical' | 'tarjetas') */}
+        {/* Trayectoria: según CLUBS_DESIGN ('carrusel' | 'vertical' | 'tarjetas' | 'grilla') */}
         {CLUBS_DESIGN === 'carrusel' && <ClubTimeline />}
         {CLUBS_DESIGN === 'vertical' && <ClubsVertical />}
         {CLUBS_DESIGN === 'tarjetas' && <ClubsCards />}
+        {CLUBS_DESIGN === 'grilla' && <ClubsGrid />}
       </Box>
     </Box>
   )

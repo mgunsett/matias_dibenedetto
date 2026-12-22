@@ -4,59 +4,87 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-
-    <!-- SEO básico -->
-     <link rel="icon" href="/favicon.svg " />
-    <title>Matias Di Benedetto | Jugador Profesional </title>
-    <meta name="description" content="Sitio oficial de Matias Di Benedetto, Defensor argentino de Universitario de Perú. Estadísticas, highlights, galería y contacto profesional." />
-    <meta name="keywords" content="Matias Di Benedetto, delantero, Cusco FC, LIGA1 PERU, extremo , goles dibenedetto, matias dibenedetto, fútbol argentino,  goleador, Liga 1, highlights" />
-    <meta name="author" content="Matias Di Benedetto" />
+    <!-- SEO -->
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#211F1E" />
+    <title>Matías Di Benedetto | Defensor central de Universitario</title>
+    <meta name="description" content="Sitio oficial de Matías Di Benedetto, defensor central argentino de Universitario de Deportes (Perú). Estadísticas, videos, galería, prensa y contacto." />
+    <meta name="author" content="Matías Di Benedetto" />
     <link rel="canonical" href="https://matias-dibenedetto.netlify.app/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Matias Di Benedetto — Jugador Profesional" />
-    <meta property="og:description" content="Estadísticas, highlights y galería del extremo argentino de Universitario de Perú." />
+    <meta property="profile:first_name" content="Matías" />
+    <meta property="profile:last_name" content="Di Benedetto" />
+    <meta property="og:title" content="Matías Di Benedetto — Defensor central de Universitario" />
+    <meta property="og:description" content="Sitio oficial de Matías Di Benedetto, defensor central argentino de Universitario de Deportes (Perú). Estadísticas, videos, galería, prensa y contacto." />
     <meta property="og:url" content="https://matias-dibenedetto.netlify.app/" />
-    <meta property="og:image" content="https://matias-dibenedetto.netlify.app/og-image.webp" />
-    <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Matias Di Benedetto — Sitio Oficial" />
+    <meta property="og:image" content="https://matias-dibenedetto.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Matías Di Benedetto con la camiseta crema de Universitario" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Matías Di Benedetto — Sitio oficial" />
 
-    <!-- Twitter Card -->
+    <!-- Tarjeta de X/Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Matias Di Benedetto — Jugador Profesional" />
-    <meta name="twitter:description" content="Sitio oficial del extremo argentino de Universitario de Perú. Estadísticas, highlights y contacto." />
-    <meta name="twitter:image" content="https://matias-dibenedetto.netlify.app/og-image.webp" />
+    <meta name="twitter:title" content="Matías Di Benedetto — Defensor central de Universitario" />
+    <meta name="twitter:description" content="Sitio oficial de Matías Di Benedetto, defensor central argentino de Universitario de Deportes (Perú). Estadísticas, videos, galería, prensa y contacto." />
+    <meta name="twitter:image" content="https://matias-dibenedetto.netlify.app/og-image.jpg" />
 
-    <!-- Schema.org JSON-LD -->
+    <!-- Datos estructurados -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Matias Di Benedetto",
-      "alternateName": "Matias Di Benedetto",
-      "jobTitle": "Futbolista Profesional",
-      "description": "Delantero argentino que actualmente juega en Universitario de Perú, Liga Dimayor." ,
-      "nationality": {
-        "@type": "Country",
-        "name": "Argentina"
-      },
-      "birthDate": "1996-04-25",
-      "birthPlace": {
-        "@type": "Place",
-        "name": "Las Parejas, Santa Fe, Argentina"
-      },
-      "height": "1.78 m",
-      "weight": "75 kg",
-      "affiliation": {
-        "@type": "SportsTeam",
-        "name": "Universitario de Perú",
-        "sport": "Fútbol"
-      },
-      "url": "https://matias-dibenedetto.netlify.app/",
-      "sameAs": [
-        "https://www.instagram.com/matias.dibenedetto/",
-        "https://www.transfermarkt.com.ar/matias-dibenedetto/profil/spieler/337921"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://matias-dibenedetto.netlify.app/#website",
+          "url": "https://matias-dibenedetto.netlify.app/",
+          "name": "Matías Di Benedetto — Sitio oficial",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://matias-dibenedetto.netlify.app/#page",
+          "url": "https://matias-dibenedetto.netlify.app/",
+          "isPartOf": {
+            "@id": "https://matias-dibenedetto.netlify.app/#website"
+          },
+          "mainEntity": {
+            "@id": "https://matias-dibenedetto.netlify.app/#person"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://matias-dibenedetto.netlify.app/#person",
+          "name": "Matías Di Benedetto",
+          "alternateName": "Matias Di Benedetto",
+          "jobTitle": "Futbolista profesional",
+          "description": "Defensor central argentino que juega en Universitario de Deportes, en la Liga 1 de Perú.",
+          "nationality": {
+            "@type": "Country",
+            "name": "Argentina"
+          },
+          "birthDate": "1992-11-19",
+          "birthPlace": {
+            "@type": "Place",
+            "name": "José Mármol, Buenos Aires, Argentina"
+          },
+          "height": "1.84 m",
+          "weight": "80 kg",
+          "memberOf": {
+            "@type": "SportsTeam",
+            "name": "Universitario de Deportes",
+            "sport": "Fútbol"
+          },
+          "image": "https://matias-dibenedetto.netlify.app/og-image.jpg",
+          "url": "https://matias-dibenedetto.netlify.app/",
+          "sameAs": [
+            "https://www.instagram.com/mati.dibenedetto/",
+            "https://www.transfermarkt.com.ar/matias-di-benedetto/profil/spieler/441344"
+          ]
+        }
       ]
     }
     </script>
@@ -72,6 +100,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Matías Di Benedetto, defensor central argentino de Universitario de Deportes. Activa JavaScript para ver el sitio.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@ import { Box, Text, Flex, VStack, HStack, Image, useToken } from '@chakra-ui/rea
 import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import MatchBox from './MatchBox'
+import MatchPill from './MatchPill'
 import { playerData } from '../../data/playerData'
 import useMatches from '../../hooks/useMatches'
 import heroBg from '@assets/polaco3.webp'
@@ -109,17 +109,21 @@ export default function Hero() {
   return (
     <Box ref={outerRef} h="200vh" position="relative" zIndex={1} id= 'hero'>
       <Box
-        ref={containerRef}
         position="sticky"
         top={0}
         h="100vh"
+        // dvh evita el salto al colapsar la barra del navegador en mobile; vh queda de fallback
+        sx={{ '@supports (height: 100dvh)': { height: '100dvh' } }}
+      >
+      <Box
+        ref={containerRef}
+        position="absolute"
+        inset={0}
         overflow="hidden"
         bg="brand.dark"
         sx={{
           maskImage: 'linear-gradient(black 90%, transparent)',
           WebkitMaskImage: 'linear-gradient(black 90%, transparent)',
-          // dvh evita el salto al colapsar la barra del navegador en mobile; vh queda de fallback
-          '@supports (height: 100dvh)': { height: '100dvh' },
         }}
       >
         {/* Foto de fondo — fundida con el fondo */}
@@ -275,32 +279,6 @@ export default function Hero() {
           <PlayerPanel />
         </Box>
 
-        {/* MatchBox desktop */}
-        <Box
-          position="absolute"
-          bottom="12%"
-          right={0}
-          top={{ base: 'auto', lg: '20%' }}
-          zIndex={10}
-          display={{ base: 'none', lg: 'block' }}
-        >
-          <MatchBox last={matches.last} next={matches.next} variant="card" />
-        </Box>
-
-        {/* MatchBox mobile */}
-        <Box
-          position="absolute"
-          bottom={{base:"30px",md:"40px"}}
-          left={0}
-          right={0}
-          zIndex={15}
-          display={{ base: 'block', lg: 'none' }}
-        >
-          <MatchBox last={matches.last} next={matches.next} variant="strip" />
-        </Box>
-
-
-
         {/* Vignette */}
         <Box
           ref={vignetteRef}
@@ -311,6 +289,10 @@ export default function Hero() {
           pointerEvents="none"
           style={{ opacity: 0.15 }}
         />
+      </Box>
+
+      {/* Partidos: fuera del contenedor con máscara para que no se desvanezca */}
+      <MatchPill last={matches.last} next={matches.next} />
       </Box>
     </Box>
   )
