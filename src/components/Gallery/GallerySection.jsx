@@ -149,7 +149,7 @@ export default function GallerySection() {
                   ...fine({ '&:hover img': { transform: 'scale(1.05)' }, '&:hover::after': { opacity: 1 } }),
                 }}
               >
-                <Image src={g.src} alt="" loading="lazy" position="absolute" inset={0} w="100%" h="100%" objectFit="cover" objectPosition={g.pos || '50% 25%'} transition={`transform .7s ${EASE}`} draggable={false} />
+                <Image src={g.src} alt={g.alt} loading="lazy" position="absolute" inset={0} w="100%" h="100%" objectFit="cover" objectPosition={g.pos || '50% 25%'} transition={`transform .7s ${EASE}`} draggable={false} />
               </Box>
             )
           })}

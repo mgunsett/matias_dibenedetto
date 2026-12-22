@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Imagen para redes (1200×630)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Dela+Gothic+One&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; box-sizing: border-box; }
+      body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #211F1E; color: #fff; }
+      img { position: absolute; display: block; }
+      .ghost { filter: grayscale(1) contrast(1.05); opacity: .17; }
+      .ghost.g1 { opacity: .11; height: 760px; left: 500px; top: 26px; }
+      .g2 { height: 940px; left: 700px; top: 16px; }
+      .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 45%, transparent 40%, rgba(0, 0, 0, .5) 100%); }
+      .player { height: 1010px; left: 34px; top: 34px; }
+      .floor { position: absolute; inset: auto 0 0; height: 120px; background: linear-gradient(transparent, rgba(33, 31, 30, .85)); }
+      .info { position: absolute; left: 474px; top: 122px; display: flex; align-items: center; gap: 26px; }
+      .num { font: 400 172px/.8 "Dela Gothic One"; color: #8B4149; }
+      .rule { width: 2px; height: 122px; background: #DBCCAF; }
+      .role { font: 600 34px/1 "Barlow Condensed"; letter-spacing: .06em; text-transform: uppercase; }
+      .club { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 18px; color: #DBCCAF; font: 600 34px/1 "Barlow Condensed"; letter-spacing: .03em; }
+      .club img { position: static; height: 48px; }
+      h1 { position: absolute; left: 474px; top: 318px; font-family: "Dela Gothic One"; font-weight: 400; text-transform: uppercase; white-space: nowrap; }
+      h1 span { display: block; }
+      .a { font-size: 104px; line-height: .95; color: #DBCCAF; }
+      .b { margin-top: 10px; font-size: 67px; line-height: 1; letter-spacing: 1px; color: transparent; -webkit-text-stroke: 2.5px #DBCCAF; }
+    </style>
+  </head>
+  <body>
+    <img class="ghost g1" src="../../assets/polaco3.webp" alt="" />
+    <img class="ghost g2" src="../../assets/polaco2.webp" alt="" />
+    <div class="shade"></div>
+    <img class="player" src="../../assets/polaco1.webp" alt="" />
+    <div class="floor"></div>
+    <div class="info">
+      <div class="num">5</div>
+      <div class="rule"></div>
+      <div>
+        <div class="role">Defensa central</div>
+        <div class="club"><img src="../../assets/escudo_univ.webp" alt="" />Universitario</div>
+      </div>
+    </div>
+    <h1><span class="a">Matías</span><span class="b">Di Benedetto</span></h1>
+  </body>
+</html>
