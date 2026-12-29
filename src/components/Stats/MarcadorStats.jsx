@@ -109,6 +109,7 @@ export function MarcadorStats() {
   const [main, ...tiles] = season
     ? seasonTiles(season)
     : playerData.seasonStats.map((s) => (s.label === 'Min / Part.' ? { ...s, label: 'Minutos' } : s))
+  // Los datos con `highlight` van sobre arena para que resalten.
   // Con una cantidad impar de datos, el último ocupa las dos columnas
   const odd = tiles.length % 2 === 1
 
@@ -138,11 +139,11 @@ export function MarcadorStats() {
             const wide = odd && i === tiles.length - 1
             return (
               <Flex
-                key={t.label} bg="brand.surface" p={{ base: '18px', md: '24px 26px', lg: 'clamp(12px, 2.6vh, 28px) 26px' }} gap={{ base: '18px', lg: 'clamp(8px, 1.8vh, 18px)' }} justify="space-between"
+                key={t.label} bg={t.highlight ? 'brand.amber' : 'brand.surface'} p={{ base: '18px', md: '24px 26px', lg: 'clamp(12px, 2.6vh, 28px) 26px' }} gap={{ base: '18px', lg: 'clamp(8px, 1.8vh, 18px)' }} justify="space-between"
                 gridColumn={wide ? 'span 2' : undefined} direction={wide ? 'row' : 'column'} align={wide ? 'flex-end' : 'stretch'}
               >
-                <Text {...caps} fontSize="12px" letterSpacing={{ base: '.14em', md: '.22em' }} color="brand.gray">{t.label}</Text>
-                <Text fontFamily="heading" lineHeight={0.9} letterSpacing=".01em" color="brand.bone" fontSize={{ base: '40px', md: 'clamp(44px, 4.2vw, 64px)' }} sx={tabular}>
+                <Text {...caps} fontSize="12px" letterSpacing={{ base: '.14em', md: '.22em' }} color={t.highlight ? 'brand.onAmber' : 'brand.gray'}>{t.label}</Text>
+                <Text fontFamily="heading" lineHeight={0.9} letterSpacing=".01em" color={t.highlight ? 'brand.onAmber' : 'brand.bone'} fontSize={{ base: '40px', md: 'clamp(44px, 4.2vw, 64px)' }} sx={tabular}>
                   {t.value}
                 </Text>
               </Flex>
