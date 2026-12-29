@@ -13,8 +13,8 @@ const [instagram, ...profiles] = playerData.socialMedia
 const ROWS = [
   ...playerData.contact,
   {
-    title: `Directo con ${playerData.shortName.split(' ')[0]}`,
-    label: 'Instagram personal',
+    title: `Personal`,
+    label: 'Instagram',
     handle: instagram.handle,
     for: 'Saludos, prensa y colaboraciones',
     url: instagram.url,
@@ -31,9 +31,7 @@ export default function ContactSection() {
       <Grid w="100%" maxW="1680px" mx="auto" templateColumns={{ base: '1fr', lg: '1fr 1.6fr' }} gap={{ base: 7, lg: '60px' }}>
         <Box data-reveal>
           <SectionTitle eyebrow="Hablemos" title="Contacto" mb={{ base: 5, md: 9 }} />
-          <Text fontFamily="body" fontSize="16px" lineHeight={1.55} color="#D9D4CB" maxW="34ch">
-            Para clubes, marcas o prensa: elige con quién hablar y escribe directo por Instagram.
-          </Text>
+          
           <Flex gap="10px" wrap="wrap" mt={7}>
             {profiles.map((p) => (
               <Flex
@@ -66,7 +64,7 @@ export default function ContactSection() {
                 <Box className="move" minW={0}>
                   <Text {...caps} fontSize="12px" letterSpacing={{ base: '.14em', md: '.2em' }} color="brand.wineText">{r.title}</Text>
                   <Text as="h3" {...title} fontSize={{ base: '17px', md: 'clamp(20px, 1.8vw, 28px)' }} lineHeight={1.15} mt="4px">{r.label}</Text>
-                  <Text fontFamily="mono" fontWeight={500} fontSize="15px" color="brand.gray" mt="4px">{r.handle} · {r.for}</Text>
+                  <Text fontFamily="mono" fontWeight={500} fontSize="15px" color="brand.gray" mt="4px">{r.handle}</Text>
                 </Box>
                 <Flex align="center" gap="10px" {...caps} fontSize="13px" letterSpacing=".14em" color="brand.amber">
                   <Box as="span" display={{ base: 'none', md: 'inline' }}>Escribir</Box>
