@@ -4,6 +4,7 @@
 //   - Siempre partidos.
 //   - Según la posición del jugador, los datos que más lo representan.
 //   - Un dato que la API no trae (null) no se muestra.
+//   - En defensores se destacan las rojas, solo mientras sean 0.
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
 const pct = (v) => (isNum(v) ? `${Math.round(v)}%` : null)
@@ -25,6 +26,7 @@ const BY_POSITION = {
     { label: 'Duelos ganados', value: ratio(s.duelosG, s.duelos) },
     { label: 'Intercepciones', value: s.intercepciones },
     { label: 'Precisión pase', value: pct(s.precisionPases) },
+    { label: 'Tarjetas rojas', value: s.rojas === 0 ? 0 : null, highlight: true },
   ],
   MED: (s) => [
     { label: 'Minutos', value: minutes(s.minutos) },

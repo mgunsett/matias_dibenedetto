@@ -81,7 +81,7 @@ export const playerData = {
     { label: 'Tiros al arco', value: 10  },
     { label: 'Min / Part.', value: "3.424'" },
     { label: 'Valoración', value: 7.6  },
-
+    { label: 'Tarjetas rojas', value: 0, highlight: true },
   ],
 
   clubs: [
