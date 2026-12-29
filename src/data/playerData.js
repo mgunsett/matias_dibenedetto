@@ -25,6 +25,10 @@ import image7 from '@assets/gallery/image7.webp'
 import image8 from '@assets/gallery/image8.webp'
 import image9 from '@assets/gallery/image9.webp'
 import image10 from '@assets/gallery/image10.webp'
+//Prensa
+import logoInfobae from '@assets/prensa/infobae.webp'
+import logoDepor from '@assets/prensa/depor.webp'
+import logoRpp from '@assets/prensa/rpp.webp'
 //Redes
 import transfermkt from '@assets/contact2.svg'
 import ledsports from '@assets/contact3.webp'
@@ -196,6 +200,7 @@ export const playerData = {
   press: [
     {
       outlet: 'Infobae',
+      logo: logoInfobae,
       date: '06 Dic 2026',
       title: '"Fue un año difícil y estamos en otra final"',
       summary: 'Puso en valor la campaña de Universitario tras ganar la semifinal.',
@@ -204,12 +209,14 @@ export const playerData = {
     },
     {
       outlet: 'Depor',
+      logo: logoDepor,
       date: '23 Dic 2025',
       title: 'Universitario anunció la renovación de Matías di Benedetto: ¿Jugará como peruano en 2026?',
       url: 'https://depor.com/futbol-peruano/descentralizado/universitario-renovacion-de-di-benedetto-hasta-2027-siguen-tramites-para-su-nacionalizacion-y-jugar-como-peruano-noticia/',
     },
     {
       outlet: 'RPP',
+      logo: logoRpp,
       date: '08 Dic 2023',
       title: "El 'Tano' se queda en Universitario: Matías Di Benedetto firmó su renovación para el centenario crema",
       url: 'https://rpp.pe/futbol/descentralizado/universitario-matias-di-benedetto-firmo-su-renovacion-para-el-centenario-crema-en-2024-noticia-1521349',
