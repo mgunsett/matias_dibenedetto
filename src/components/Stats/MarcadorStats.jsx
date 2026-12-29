@@ -131,9 +131,6 @@ export function MarcadorStats() {
           <Text fontFamily="heading" lineHeight={0.82} letterSpacing="-.02em" fontSize={{ base: '44vw', md: 'clamp(150px, 22vw, 320px)', lg: 'clamp(140px, min(22vw, 32vh), 380px)' }} sx={tabular}>
             {main.value}
           </Text>
-          <Text fontFamily="mono" fontSize="16px" fontWeight={500} lineHeight={1.35} maxW="30ch">
-            Partidos en la temporada con la camiseta de {playerData.currentClub}, como {playerData.position.toLowerCase()}.
-          </Text>
         </Flex>
 
         <Grid templateColumns="repeat(2, 1fr)" gap="2px">
