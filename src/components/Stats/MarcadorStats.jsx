@@ -51,9 +51,9 @@ function Radar({ attrs }) {
         '.edge': { stroke: 'rgba(255,255,255,.33)' },
         '.shape': { fill: 'brand.wine', fillOpacity: 0.25, stroke: 'brand.wine', strokeWidth: 1.6, strokeLinejoin: 'round', transformOrigin: 'center', transformBox: 'view-box' },
         '.dot': { fill: 'brand.wine' },
-        '.val': { fill: 'brand.wineText', fontWeight: 700 },
+        '.val': { fill: 'brand.wineText', fontFamily: 'title' },
         '.best': { fill: 'brand.amber' },
-        '.media': { fill: 'brand.bone', fontFamily: 'heading' },
+        '.media': { fill: 'brand.bone', fontFamily: 'title' },
       }}
     >
       {[62.5, 75, 87.5, 100].map((v) => (
@@ -75,11 +75,11 @@ function Radar({ attrs }) {
           <g key={a.label}>
             <circle className={top ? 'dot best' : 'dot'} cx={x} cy={y} r={top ? 3.2 : 2} />
             <text x={lx} y={ly - 1} textAnchor={anchor} fontSize="9" letterSpacing=".8">{SHORT[a.label] || a.label}</text>
-            <text className={top ? 'val best' : 'val'} x={lx} y={ly + 9} textAnchor={anchor} fontSize="10.5">{a.value}</text>
+            <text className={top ? 'val best' : 'val'} x={lx} y={ly + 9} textAnchor={anchor} fontSize="9">{a.value}</text>
           </g>
         )
       })}
-      <text className="media" x={C} y={C + 6} textAnchor="middle" fontSize="23">{media}</text>
+      <text className="media" x={C} y={C + 6} textAnchor="middle" fontSize="18">{media}</text>
       <text x={C} y={C + 15} textAnchor="middle" fontSize="7" letterSpacing=".8">Media</text>
     </Box>
   )
@@ -91,7 +91,7 @@ function AttrBar({ label, value }) {
     <Box>
       <Flex justify="space-between" align="baseline" mb="8px">
         <Text {...caps} fontWeight={500} fontSize="13px" letterSpacing=".14em" color="brand.gray">{label}</Text>
-        <Text fontFamily="mono" fontWeight={700} fontSize="22px" color="brand.bone" sx={tabular}>{value}</Text>
+        <Text fontFamily="title" fontSize="18px" lineHeight={1.2} color="brand.bone" sx={tabular}>{value}</Text>
       </Flex>
       <Grid templateColumns="repeat(10, 1fr)" gap="3px" role="img" aria-label={`${label}: ${value} de 100`}>
         {Array.from({ length: 10 }, (_, i) => (
@@ -129,7 +129,7 @@ export function MarcadorStats() {
       <Grid data-board templateColumns={{ base: '1fr', md: '1.1fr 1fr' }} gap="2px" bg="brand.line" border="1px solid" borderColor="brand.line">
         <Flex direction="column" justify="space-between" gap="10px" bg="brand.wine" color="white" p={{ base: '24px', md: 'clamp(18px, 3.4vh, 38px) 38px' }} minH={{ md: '340px', lg: 'clamp(290px, 50vh, 580px)' }}>
           <Text {...caps} fontSize="13px" letterSpacing=".24em">{main.label}</Text>
-          <Text fontFamily="heading" lineHeight={0.82} letterSpacing="-.02em" fontSize={{ base: '44vw', md: 'clamp(150px, 22vw, 320px)', lg: 'clamp(140px, min(22vw, 32vh), 380px)' }} sx={tabular}>
+          <Text fontFamily="title" lineHeight={1} letterSpacing="-.02em" fontSize={{ base: '34vw', md: 'clamp(120px, 16vw, 240px)', lg: 'clamp(110px, min(17vw, 26vh), 300px)' }} sx={tabular}>
             {main.value}
           </Text>
         </Flex>
@@ -143,7 +143,7 @@ export function MarcadorStats() {
                 gridColumn={wide ? 'span 2' : undefined} direction={wide ? 'row' : 'column'} align={wide ? 'flex-end' : 'stretch'}
               >
                 <Text {...caps} fontSize="12px" letterSpacing={{ base: '.14em', md: '.22em' }} color={t.highlight ? 'brand.onAmber' : 'brand.gray'}>{t.label}</Text>
-                <Text fontFamily="heading" lineHeight={0.9} letterSpacing=".01em" color={t.highlight ? 'brand.onAmber' : 'brand.bone'} fontSize={{ base: '40px', md: 'clamp(44px, 4.2vw, 64px)' }} sx={tabular}>
+                <Text fontFamily="title" lineHeight={1} letterSpacing="-.01em" color={t.highlight ? 'brand.onAmber' : 'brand.bone'} fontSize={{ base: '30px', md: 'clamp(34px, 3.2vw, 50px)' }} sx={tabular}>
                   {t.value}
                 </Text>
               </Flex>
