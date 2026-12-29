@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://matias-dibenedetto.netlify.app/sitemap.xml
+Sitemap: https://matiasdibenedetto.com/sitemap.xml
