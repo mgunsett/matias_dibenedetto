@@ -378,6 +378,19 @@ export default function AdminPage() {
   const [tabIndex,    setTabIndex]    = useState(0)
   const toast = useToast()
 
+  // El panel queda fuera de los buscadores en cualquier hosting
+  useEffect(() => {
+    const robots = document.querySelector('meta[name="robots"]')
+    const canonical = document.querySelector('link[rel="canonical"]')
+    const previous = robots?.content
+    if (robots) robots.content = 'noindex, nofollow'
+    canonical?.remove()
+    return () => {
+      if (robots) robots.content = previous
+      if (canonical) document.head.appendChild(canonical)
+    }
+  }, [])
+
   useEffect(() => {
     if (!isFirebaseConfigured) { setLoading(false); return }
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {

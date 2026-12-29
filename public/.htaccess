@@ -1,0 +1,21 @@
+# Reglas para Hostinger, equivalentes a las de netlify.toml.
+# Solo /admin necesita la SPA; el resto de rutas desconocidas devuelve 404.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Una sola dirección: www redirige al dominio principal
+  RewriteCond %{HTTP_HOST} ^www\.matiasdibenedetto\.com$ [NC]
+  RewriteRule ^(.*)$ https://matiasdibenedetto.com/$1 [R=301,L]
+
+  RewriteRule ^admin/?$ /index.html [L]
+</IfModule>
+
+# Archivos con hash en el nombre: se pueden guardar en caché un año
+<IfModule mod_headers.c>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|webp|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
